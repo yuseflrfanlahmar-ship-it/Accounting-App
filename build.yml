@@ -1,0 +1,52 @@
+
+name: Build Accounting APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Android
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare Capacitor
+        run: |
+          mkdir www
+          rsync -a --exclude=.git --exclude=.github --exclude=node_modules --exclude=www --exclude=android ./ www/
+          npm init -y
+          npm install @capacitor/core @capacitor/android
+          npm install -D @capacitor/cli
+          npx cap init AccountingApp com.accounting.app --web-dir www
+          npx cap add android
+
+      - name: Build APK
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Accounting-App-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
