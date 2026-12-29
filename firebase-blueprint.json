@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "Company profile, currency, tax rate, password hash, and workspace preferences for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "description": "Business display name" },
+        "currency": { "type": "string", "description": "Currency symbol or label" },
+        "taxRate": { "type": "number", "description": "Default VAT percentage (0-100)" },
+        "adminUsername": { "type": "string", "description": "Internal admin display username (default: مدير)" },
+        "adminPasswordHash": { "type": "string", "description": "SHA-256 hash of internal workspace password" },
+        "requireAppPin": { "type": "boolean", "description": "Whether internal username/password gate is active" },
+        "phone": { "type": "string", "description": "Company phone number" },
+        "address": { "type": "string", "description": "Company address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["companyName", "currency", "taxRate", "adminUsername", "adminPasswordHash", "requireAppPin", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Internal accounting user profile with role-based permissions.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "ACCOUNTANT", "VIEWER"] },
+        "active": { "type": "boolean" },
+        "passwordHash": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "username", "role", "active", "passwordHash", "createdAt", "updatedAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Customer or supplier account record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "openingBalance": { "type": "number" },
+        "notes": { "type": "string" },
+        "sampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "openingBalance", "sampleData", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item with purchase cost, selling price, and stock quantity.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "buyPrice": { "type": "number" },
+        "sellPrice": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "minStock": { "type": "number" },
+        "sampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "buyPrice", "sellPrice", "stockQty", "minStock", "sampleData", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Sales or purchase invoice with line items, payment status, and totals.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string" },
+        "invoiceType": { "type": "string", "enum": ["SALE", "PURCHASE"] },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CREDIT", "BANK"] },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "UNPAID"] },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "items": { "type": "array" },
+        "notes": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "sampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "invoiceType", "partyName", "paymentMethod", "status", "subtotal", "discount", "taxAmount", "totalAmount", "paidAmount", "items", "dateMillis", "sampleData", "createdAt", "updatedAt"]
+    },
+    "CashTransaction": {
+      "title": "CashTransaction",
+      "description": "Operating expense or other revenue record.",
+      "type": "object",
+      "properties": {
+        "txType": { "type": "string", "enum": ["EXPENSE", "REVENUE"] },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BANK"] },
+        "reference": { "type": "string" },
+        "notes": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "sampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["txType", "category", "title", "amount", "paymentMethod", "dateMillis", "sampleData", "createdAt", "updatedAt"]
+    },
+    "Voucher": {
+      "title": "Voucher",
+      "description": "Receipt (قبض) or Payment (صرف) treasury voucher.",
+      "type": "object",
+      "properties": {
+        "voucherNumber": { "type": "string" },
+        "voucherType": { "type": "string", "enum": ["RECEIPT", "PAYMENT"] },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER", "OTHER"] },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BANK"] },
+        "notes": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "sampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["voucherNumber", "voucherType", "partyType", "partyName", "amount", "paymentMethod", "dateMillis", "sampleData", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Double-entry accounting journal entry.",
+      "type": "object",
+      "properties": {
+        "entryNumber": { "type": "string" },
+        "description": { "type": "string" },
+        "debitAccount": { "type": "string" },
+        "creditAccount": { "type": "string" },
+        "amount": { "type": "number" },
+        "reference": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "sampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryNumber", "description", "debitAccount", "creditAccount", "amount", "dateMillis", "sampleData", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "User workspace configuration and internal passcode hash"
+    },
+    "/users/{userId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Team users and roles inside the workspace"
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Customer directory"
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Supplier directory"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products and stock inventory"
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Sales and purchase invoices"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/CashTransaction" },
+      "description": "Expenses and other revenues"
+    },
+    "/users/{userId}/vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/Voucher" },
+      "description": "Receipt and payment vouchers"
+    },
+    "/users/{userId}/journalEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Double-entry daily journal records"
+    }
+  }
+}

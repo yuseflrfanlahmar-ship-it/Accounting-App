@@ -1,0 +1,6 @@
+{
+  "name": "المحاسب الذكي",
+  "description": "نظام محاسبي متكامل لإدارة المبيعات والمشتريات والمخزون والعملاء والموردين والخزينة والقيود اليومية والتقارير المالية يعمل مباشرة بقاعدة بيانات محلية بدون تسجيل دخول.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
