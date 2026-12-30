@@ -1,4 +1,3 @@
-
 name: Build Accounting APK
 
 on:
@@ -27,6 +26,8 @@ jobs:
 
       - name: Setup Android
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: Prepare Capacitor
         run: |
